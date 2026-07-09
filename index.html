@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تيك أواي - اطلب بيتزا، شاورما، عصائر</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff6b35">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">🍕 تيك أواي</h1>
+            <h4>مرحبا بك موقعنا شمال السينما</h4>
+            <nav>
+                <button id="loginBtn">تسجيل الدخول</button>
+                <button id="themeToggle">🌙</button>
+                <div class="cart-icon" id="cartIcon">
+                    🛒 <span id="cartCount">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Auth Modal -->
+        <div id="authModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle">تسجيل الدخول</h2>
+                <form id="authForm">
+                    <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+                    <input type="password" id="password" placeholder="كلمة المرور" required>
+                    <button type="submit">دخول</button>
+                    <button type="button" id="toggleAuth">إنشاء حساب</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Menu Section -->
+        <section class="menu-section">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="بحث في القائمة...">
+            </div>
+            <div class="tabs">
+                <button class="tab-btn active" data-category="all">الكل</button>
+                <button class="tab-btn" data-category="pizza">بيتزا</button>
+                <button class="tab-btn" data-category="shawarma">شاورما</button>
+                <button class="tab-btn" data-category="juice">عصائر</button>
+            </div>
+            <div id="menuItems" class="menu-grid"></div>
+        </section>
+
+        <!-- Cart Sidebar -->
+        <aside class="cart-sidebar" id="cartSidebar">
+            <h2>طلباتك في محلك</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <strong>المجموع: <span id="cartTotal">0</span> SDG</strong>
+                <button id="checkoutBtn" disabled>إتمام الطلب</button>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>إتمام الطلب</h2>
+            <form id="orderForm">
+                <input type="text" id="orderName" placeholder="الاسم الكامل" required>
+                <input type="text" id="orderAddress" placeholder="العنوان / الموقع" required>
+                <input type="tel" id="orderPhone" placeholder="رقم الهاتف" required>
+                <select id="orderPayment">
+                    <option>دفع عند الاستلام</option>
+                    <option>بطاقة ائتمان</option>
+                </select>
+                <button type="submit">إرسال الطلب لصاحب المطعم</button>
+            </form>
+        </div>
+        <h1>ismael</h1>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
